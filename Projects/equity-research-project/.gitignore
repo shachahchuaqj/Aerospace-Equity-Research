@@ -1,0 +1,23 @@
+# Private research materials
+/private/
+/raw_data/
+
+# macOS files
+.DS_Store
+
+# Excel temporary files
+~$*.xlsx
+
+# LaTeX compilation files
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+

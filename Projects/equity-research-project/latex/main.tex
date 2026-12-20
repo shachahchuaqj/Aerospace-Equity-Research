@@ -1,0 +1,252 @@
+\documentclass[a4paper,9pt]{extarticle}
+
+% Load packages, formatting and reusable commands
+\input{preamble}
+
+\begin{document}
+% ============================================================
+% PAGE 1: INVESTMENT MEMO
+% ============================================================
+{\color{navy}\rule{\linewidth}{1.5pt}}\par
+{\huge\bfseries\color{navy} Safran SA vs Rolls-Royce Holdings}\par
+{\small SAF (Euronext Paris) \quad | \quad RR. (London Stock Exchange)}\par
+{\small\color{muted} Shachah Chua \hfill Valuation Date: 07 Dec 2026}\par
+\begin{tcolorbox}[colback=lightgrey,colframe=lightgrey,arc=0pt,boxrule=0pt,left=1mm,right=1mm,top=2mm,bottom=2mm,boxsep=0pt,before skip=2mm,after skip=2mm]
+\metric{Relative Preference}{SAF}
+\metric{Share Price}{€308.20}
+\metric{Fair Value}{€274.47}
+\metric{Implied Return}{-10.9\%}
+\end{tcolorbox}
+
+\begin{reportbox}{Investment Summary}
+
+    Safran is preferred for its established aftermarket economics, structural earnings growth and relative valuation. The FCFF DCF values SAF at €274.47 (10.9\% downside) and RR at £6.05 (56.0\% downside), implying downside for both companies.
+
+\end{reportbox}
+
+\begin{reportbox}{Investment Thesis}
+
+    \textbf{\color{navy}1. Established Aftermarket Economics.}
+    CFM56 spare-parts sales limit exposure to unexpected maintenance
+    costs. Despite a lower divisional services revenue share
+    (64.6\% vs 69.0\%), SAF's Propulsion margin exceeds RR's
+    Civil Aerospace margin (23.0\% vs 20.5\%).
+    
+    \smallskip
+    
+    \textbf{\color{navy}2. Structural Earnings Growth.}
+    LEAP deliveries grew 28\% in FY2025, expanding the future aftermarket revenue base. Aircraft Interiors' margin recovery from 3.2\% towards
+    management's high single-digit FY2028 target could further increase earnings.
+    
+    \smallskip
+    
+    \textbf{\color{navy}3. Relative Valuation.}
+    RR trades at a 17.3\% forward EV/EBIT premium. Despite its stronger recent profitability improvements, the DCF suggests its valuation is difficult to justify under the assumed earnings growth and cost of capital.
+
+\end{reportbox}
+
+
+% ===== TWO-COLUMN BODY =====
+\noindent\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+
+\begin{reportbox}[47mm]{Business Description}
+    
+    {\scriptsize\color{muted}
+    FY2025 Revenue by Business Division\par}
+    
+    \smallskip
+    
+    \textbf{\color{navy}Safran (SAF)}
+    
+    \revenuebar{50.0}{39.3}{10.7}
+    \revenuelegend{Propulsion}{Equip. \& Defence}{Interiors}
+    
+    \smallskip
+    
+    Through its 50:50 CFM joint venture with GE Aerospace, SAF serves the narrowbody market. CFM56 aftermarket revenue mainly comes from replacement parts sold to maintenance providers. LEAP servicing contracts offer more predictable revenue but expose SAF to unexpected repair costs.
+    
+    \medskip
+    {\color{lightgrey}\hrule}
+    \medskip
+    
+    \textbf{\color{navy}Rolls-Royce (RR.)}
+    
+    \revenuebar{51.8}{23.8}{24.4}
+    \revenuelegend{Civil Aerospace}{Defence}{Power Systems}
+    
+    \smallskip
+    
+    Civil Aerospace serves widebody and business aviation markets, earning recurring payments per engine flying hour under servicing contracts. Power Systems serves industrial, marine and data centre markets.
+    
+    \smallskip
+    
+    {\scriptsize\color{muted}
+    Source: FY2025 company results. Other revenue (<0.1\% of group revenue) omitted.\par}
+
+\end{reportbox}
+
+\begin{reportbox}{Industry \& Competitive Positioning}
+
+    Boeing projects 4.0\% annual passenger traffic growth
+    through 2045, with narrowbodies comprising 76.9\% of
+    2026--2045 aircraft deliveries. High R\&D costs, engine
+    certification and aircraft-engine compatibility protect
+    incumbents. Delivery delays may extend older aircraft's
+    operating lives, sustaining spare-parts demand.
+    
+    \smallskip
+    
+    \textbf{SAF:} B737 MAX exclusivity, A320neo participation
+    and development risk-sharing with GE.
+    
+    \textbf{RR.:} A350 and A330neo exclusivity, with
+    diversification through Power Systems.
+
+\end{reportbox}
+
+\begin{reportbox}{Investment Risks}
+
+    \textbf{\color{navy}CFM56-to-LEAP Transition.}
+    Unexpected engine wear or frequent overhauls could raise
+    SAF's servicing costs and reduce aftermarket margins.
+    
+    \smallskip
+    
+    \textbf{\color{navy}Supply Constraints.}
+    Limited supplier capacity and component shortages could delay deliveries, increase inventories and raise production costs.
+    
+    \smallskip
+    
+    \textbf{\color{navy}RR Outperformance.}
+    Improved engine durability, servicing profitability and
+    data centre demand could justify RR's valuation premium.
+    
+    \smallskip
+    
+    \textbf{\color{navy}Valuation Sensitivity.}
+    SAF trades above its estimated intrinsic value, with 80.3\% of DCF enterprise value attributable to terminal value. Weaker earnings or higher discount rates could exacerbate the implied downside.
+
+\end{reportbox}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+
+\begin{reportbox}{Valuation}
+
+    % VALUATION METHODOLOGY
+    Five-year FCFF DCF (FY2027--31), supplemented by a forward EV/EBIT comparison.
+
+    \smallskip
+
+    % COMPARATIVE VALUATION TABLE
+    {\scriptsize
+    \renewcommand{\arraystretch}{1.05}
+    \setlength{\tabcolsep}{3pt}
+
+    \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+        \toprule
+        \textbf{Metric}
+            & \textbf{SAF}
+            & \textbf{RR.} \\
+        \midrule
+
+        Share price & 308.20 & 13.76 \\
+        FY2027E EV/EBIT & 18.29x & 21.45x \\
+        WACC & 7.25\% & 10.90\% \\
+        Terminal growth & 2.50\% & 2.50\% \\
+        \textbf{Intrinsic value}
+            & \textbf{274.47} & \textbf{6.05} \\
+        \textbf{Upside / Downside}
+            & \textbf{-10.94\%} & \textbf{-56.03\%} \\
+
+        \bottomrule
+        
+    \end{tabularx}
+    }
+
+    \smallskip
+
+    {\scriptsize\color{muted}
+    Per-share values in EUR (SAF) and GBP (RR.).
+    Market prices as at 7 December 2026.\par}
+
+    \smallskip
+
+    % SCENARIO ANALYSIS
+    {\scriptsize\color{muted}
+    Bear and bull cases calculated by adjusting annual revenue growth and operating margins by $\pm$2pp in FY2027--31.\par}
+    
+    \valuationchart
+
+\end{reportbox}
+
+\begin{reportbox}{Financial Analysis}
+
+    % HISTORICAL PROFITABILITY
+
+    {\scriptsize\color{muted}
+    Adjusted group operating margins, FY2021--25.\par}
+    
+    \marginchart
+
+    \smallskip
+
+    % KEY FINANCIAL METRICS
+
+    {\scriptsize
+    \renewcommand{\arraystretch}{1.05}
+    \setlength{\tabcolsep}{3pt}
+
+    \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+        \toprule
+        \textbf{Metric}
+            & \textbf{SAF}
+            & \textbf{RR.} \\
+        \midrule
+
+        FY21--25 Revenue CAGR
+            & 19.7\% & 16.3\% \\
+
+        FY21--25 EBIT CAGR
+            & 30.3\% & 70.1\% \\
+
+        FY25 Incremental margin
+            & 26.9\% & 45.1\% \\
+
+        \midrule
+
+        FY25 FCF / EBIT
+            & 75.4\% & 94.5\% \\
+
+        FY25 Adj. Trade WC / Revenue
+            & -11.2\% & 0.7\% \\
+
+        FY25 Net capex / Revenue
+            & 5.75\% & 4.88\% \\
+        
+        FY25 Net cash / Revenue
+            & 5.5\% & 9.4\% \\
+        
+        \bottomrule
+    \end{tabularx}
+    }
+
+    \smallskip
+
+    {\scriptsize\color{muted}
+    Source: FY2021--25 company disclosures. Calculations and definitions in appendix.\par}
+
+    \smallskip
+
+    % FINANCIAL ASSESSMENT
+    RR’s margin recovery reflects improved servicing profitability and operational efficiencies. Its stronger Power Systems margins and SAF’s less profitable Aircraft Interiors division partly explain the group margin gap. SAF’s substantial contract liabilities reduce measured working capital requirements.
+
+\end{reportbox}
+
+\end{minipage}
+
+\input{appendix}
+
+\end{document}

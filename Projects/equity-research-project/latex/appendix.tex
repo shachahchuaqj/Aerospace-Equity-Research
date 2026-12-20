@@ -1,0 +1,1445 @@
+% ============================================================
+% PAGE 2 ONWARDS: PLAIN APPENDIX
+% ============================================================
+\clearpage
+\newgeometry{margin=20mm}
+\pagestyle{plain}
+\normalsize
+\setlength{\parskip}{5pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\appendix
+{\LARGE\bfseries Appendix}\par
+\section{Sources and References}
+This research draws on publicly available company financial disclosures, investor presentations, industry forecasts and financial data accessed through S\&P Capital IQ. The accompanying workbooks present selected calculated metrics and valuation methodologies without reproducing the original Capital IQ data exports. Publication rights for derived data are subject to the applicable data-provider licence terms.
+
+\nocite{*}
+\printbibliography[heading=none]
+
+
+\section{Research Process and AI Disclosure}
+
+This project was developed using Microsoft Excel and
+LaTeX, with AI-assisted research, financial modelling
+and report preparation.
+
+ChatGPT (GPT-6.2) was used to assist in investigating
+the companies' business models, competitive positioning,
+financial performance and investment risks, as well as
+identifying relevant public sources.
+
+AI assistance was also used to consolidate historical
+financial data, calculate financial metrics, construct
+and refine the FCFF DCF models, estimate WACC, and
+conduct scenario and sensitivity analyses.
+
+The report's LaTeX template, charts, tables and written
+analysis were developed with AI assistance.
+
+Selected financial figures, external sources and
+valuation calculations were subsequently cross-checked
+with the assistance of ChatGPT. Outstanding verification
+limitations are disclosed in the relevant sections of
+this report.
+
+
+
+\section{Basic Information and Market Data}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Company information and market valuation inputs}
+    \label{tab:market_data}
+    \begin{tabularx}{\linewidth}{Xrr}
+        \toprule
+        \textbf{Metric} & \textbf{SAF} & \textbf{RR.} \\
+        \midrule
+        Company name & Safran SA & Rolls-Royce Holdings plc \\
+        Stock exchange & Euronext Paris & London Stock Exchange \\
+        Trading currency & EUR & GBP \\
+        Market EV per share & 305.9349 & 13.5074 \\
+        Net equity bridge per share & 2.2651 & 0.2526 \\
+        \bottomrule
+    \end{tabularx}
+
+    \smallskip
+    {\footnotesize
+    Source: Analyst calculations using S\&P Capital IQ
+    market and financial data \cite{capiq_saf,capiq_rr}.
+    Values are expressed in the respective trading currencies
+    per share. Calculations use unrounded inputs.\par}
+\end{table}
+
+Market capitalisation and enterprise value are calculated as:
+
+\[
+    \text{Market capitalisation} = P \times N,
+\]
+
+\[
+    EV = \text{Market capitalisation}
+    + \text{Debt} + \text{Minority interests}
+    - \text{Cash and short-term investments}.
+\]
+
+The net equity bridge per share is calculated as:
+
+\[
+    \frac{\text{Cash and short-term investments}
+    - \text{Debt} - \text{Minority interests}}{N},
+\]
+
+where $P$ denotes the share price and $N$ denotes the
+number of shares outstanding.
+
+The original model uses a market price snapshot dated
+7 December 2026 and balance sheet inputs as at 30 June
+2026. The historical market prices have not been
+independently re-verified against a publicly accessible
+source. Standardised definitions of cash and total debt
+may differ from the companies' reported net cash
+\cite{capiq_saf,capiq_rr,saf_h12026,rr_h12026}.
+
+The accompanying valuation workbook retains derived
+per-share amounts rather than the original absolute
+market and balance sheet inputs. The DCF adopts a
+year-end FY2026 valuation approximation, with an explicit
+forecast period from FY2027 to FY2031.
+The calculation of forward valuation multiples is
+presented in Appendix~F.
+
+\section{Business Description}
+
+\subsection{Business Segments and Profitability}
+
+Table~\ref{tab:segment_breakdown} presents the revenue 
+composition, operating profitability and services revenue 
+share of each company's business segments in FY2025.
+
+\begin{table}[htbp]
+    \centering
+    \caption{FY2025 business segment breakdown}
+    \label{tab:segment_breakdown}
+    \small
+    \begin{tabularx}{\linewidth}{Xrrrrr}
+        \toprule
+        \textbf{Division} &
+        \shortstack{\textbf{Revenue}\\\textbf{(m)}} &
+        \shortstack{\textbf{Revenue}\\\textbf{share}} &
+        \shortstack{\textbf{EBIT}\\\textbf{(m)}} &
+        \shortstack{\textbf{EBIT}\\\textbf{margin}} &
+        \shortstack{\textbf{Services}\\\textbf{share}} \\
+        \midrule
+
+        \multicolumn{6}{l}{\textbf{Safran (EUR)}} \\
+        Propulsion
+            & 15,668 & 50.0\% & 3,600 & 23.0\% & 64.6\% \\
+        Equipment \& Defence
+            & 12,302 & 39.3\% & 1,565 & 12.7\% & 39.1\% \\
+        Aircraft Interiors
+            & 3,349 & 10.7\% & 108 & 3.2\% & 36.8\% \\
+        Holding \& Others
+            & 10 & 0.03\% & $-77$ & N/M & N/M \\
+        \textbf{Group}
+            & \textbf{31,329}
+            & \textbf{100\%}
+            & \textbf{5,197}
+            & \textbf{16.6\%}
+            & \textbf{51.6\%} \\
+
+        \midrule
+
+        \multicolumn{6}{l}{\textbf{Rolls-Royce (GBP)}} \\
+        Civil Aerospace
+            & 10,382 & 51.8\% & 2,130 & 20.5\% & 69.0\% \\
+        Defence
+            & 4,772 & 23.8\% & 689 & 14.4\% & 53.3\% \\
+        Power Systems
+            & 4,892 & 24.4\% & 852 & 17.4\% & 29.8\% \\
+        Other businesses
+            & 13 & 0.06\% & $-140$ & N/M & N/M \\
+        Corporate
+            & 0 & 0\% & $-69$ & N/M & N/M \\
+        \textbf{Group}
+            & \textbf{20,059}
+            & \textbf{100\%}
+            & \textbf{3,462}
+            & \textbf{17.3\%}
+            & \textbf{55.7\%} \\
+
+        \bottomrule
+    \end{tabularx}
+
+    \smallskip
+    {\footnotesize
+    Source: Safran and Rolls-Royce FY2025 financial 
+    disclosures \cite{saf_urd2025,saf_fy2025,rr_ar2025}.
+    Safran figures are based on adjusted revenue and 
+    recurring operating income, while Rolls-Royce figures 
+    are based on underlying revenue and underlying 
+    operating profit. N/M denotes not meaningful.
+    Figures may not sum exactly due to rounding.\par}
+\end{table}
+
+For consistency, Safran's recurring operating income 
+and Rolls-Royce's underlying operating profit are 
+referred to as adjusted EBIT throughout this report.
+
+\begin{align*}
+    \text{Revenue share}
+        &= \frac{\text{Divisional revenue}}
+                {\text{Group revenue}}, \\[4pt]
+    \text{Operating margin (EBIT margin)}
+        &= \frac{\text{Adjusted EBIT}}
+                {\text{Revenue}}, \\[4pt]
+    \text{Services share}
+        &= \frac{\text{Divisional services revenue}}
+                {\text{Divisional revenue}}.
+\end{align*}
+
+Although Safran's Propulsion division achieves a higher 
+operating margin than Rolls-Royce's Civil Aerospace 
+division, Rolls-Royce achieves a higher group operating 
+margin. This is partly attributable to the relatively 
+low profitability of Safran's Aircraft Interiors 
+division and the stronger profitability of Rolls-Royce's 
+Power Systems division.
+
+
+\subsection{Aftermarket Business Models}
+
+Safran operates in the narrowbody engine market through 
+CFM International, its 50:50 joint venture with GE 
+Aerospace. The aftermarket arrangements for CFM56 and 
+LEAP engines differ from Rolls-Royce's long-term 
+servicing arrangements, as summarised in 
+Table~\ref{tab:aftermarket_models}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of engine aftermarket business models}
+    \label{tab:aftermarket_models}
+    \small
+    \begin{tabularx}{\linewidth}{p{0.20\linewidth}XXX}
+        \toprule
+        \textbf{Characteristic} &
+        \textbf{CFM56} &
+        \textbf{LEAP} &
+        \textbf{RR TotalCare} \\
+        \midrule
+
+        Principal revenue model &
+        Spare-parts sales &
+        Parts sales and servicing contracts &
+        Long-term servicing contracts \\
+
+        \addlinespace
+
+        Revenue drivers &
+        Parts replacement and shop visits &
+        Flying hours and parts replacement &
+        Contracted flying hours \\
+
+        \addlinespace
+
+        Revenue visibility &
+        Dependent on maintenance demand &
+        Mixed transactional and contracted revenue &
+        Relatively high under long-term contracts \\
+
+        \addlinespace
+
+        Maintenance cost exposure &
+        More limited under standalone parts sales &
+        Greater under servicing contracts &
+        Greater under servicing contracts \\
+
+        \bottomrule
+    \end{tabularx}
+
+    \smallskip
+    {\footnotesize
+    Source: Company financial disclosures and investor 
+    presentations \cite{saf_urd2025,saf_cmd2024,rr_ar2025}.
+    The table summarises the principal aftermarket 
+    arrangements rather than individual contractual terms.\par}
+\end{table}
+
+Under standalone spare-parts sales, the engine 
+manufacturer earns revenue from replacement components 
+without necessarily bearing the full cost of maintenance. 
+Under long-term servicing contracts, the manufacturer 
+receives recurring flying-hour payments but assumes 
+greater responsibility for covered maintenance costs. 
+Unexpected engine wear and more frequent overhauls 
+may therefore reduce contract profitability.
+
+The transition from CFM56 to LEAP consequently represents 
+both an earnings growth opportunity and a change in 
+Safran's exposure to maintenance costs. Differences in 
+engine maturity, pricing, durability and product mix 
+also contribute to the observed divisional margin gap.
+
+
+\subsection{Structural Earnings Growth}
+
+\subsubsection{LEAP Aftermarket Expansion}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Historical LEAP engine deliveries}
+    \label{tab:leap_deliveries}
+    \begin{tabularx}{\linewidth}{Xrrrrr}
+        \toprule
+        \textbf{Financial year}
+            & \textbf{2021}
+            & \textbf{2022}
+            & \textbf{2023}
+            & \textbf{2024}
+            & \textbf{2025} \\
+        \midrule
+        Engine deliveries
+            & 845 & 1,136 & 1,570 & 1,407 & 1,802 \\
+        YoY growth
+            & N/A & 34.4\% & 38.2\% & -10.4\% & 28.1\% \\
+        \bottomrule
+    \end{tabularx}
+
+    \smallskip
+    {\footnotesize
+    Source: Safran FY2022, FY2024 and FY2025 financial
+    results \cite{saf_fy2022,saf_fy2024,saf_fy2025}.
+    Growth rates are calculated using reported
+    delivery volumes.\par}
+\end{table}
+
+Between FY2021 and FY2025, annual LEAP engine 
+deliveries grew at a compound annual growth rate of:
+
+\[
+    \text{CAGR}
+        = \left(\frac{1802}{845}\right)^{1/4}-1
+        = 20.8\%.
+\]
+
+Despite a temporary decline in FY2024, LEAP deliveries
+more than doubled between FY2021 and FY2025.
+
+Furthermore, Safran expects the LEAP installed base
+to more than double between 2025 and 2030
+\cite[p.~19]{saf_fy2025}. This expands the potential
+future aftermarket revenue base as engines accumulate
+flying hours and require maintenance.
+\subsubsection{Aircraft Interiors Margin Recovery}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Historical EBIT margins of Safran's Aircraft Interiors division}
+    \label{tab:interiors_margin}
+    \begin{tabularx}{\linewidth}{Xrrrrr}
+        \toprule
+        \textbf{Financial year}
+            & \textbf{2021}
+            & \textbf{2022}
+            & \textbf{2023}
+            & \textbf{2024}
+            & \textbf{2025} \\
+        \midrule
+        EBIT margin
+            & $-12.5\%$ & $-7.1\%$ & $-4.7\%$
+            & 0.9\% & 3.2\% \\
+        \bottomrule
+    \end{tabularx}
+
+    \smallskip
+    {\footnotesize
+    Source: Analyst calculations using Safran historical
+    segment financial data \cite{capiq_saf,saf_fy2025}.
+    EBIT margins are calculated using adjusted
+    revenue and recurring operating income.\par}
+\end{table}
+
+Between FY2021 and FY2025, the Aircraft Interiors
+division's EBIT margin improved by approximately
+15.7 percentage points.
+
+The division returned to profitability in FY2024
+and continued to improve its profitability in FY2025.
+
+Management's high-single-digit FY2028 operating margin
+ambition, based on the revised divisional perimeter,
+indicates potential for further earnings growth
+\cite{saf_fy2025}. However, the achievement of this
+ambition remains subject to successful execution.
+\subsubsection{Rolls-Royce Power Systems}
+
+Power Systems provides diversification away from civil 
+aviation through industrial, marine and power generation 
+applications. Its operating margin increased from 
+13.1\% in FY2024 to 17.4\% in FY2025 
+\cite{rr_ar2025}. Growing demand for data centre power 
+generation represents a further earnings opportunity 
+and a potential risk to the relative preference for 
+Safran.
+\section{Industry and Competitive Positioning}
+
+\subsection{Industry Outlook}
+
+Boeing's Commercial Market Outlook 2026--2045 projects
+annual passenger traffic growth of 4.0\%, measured in
+revenue passenger kilometres (RPK), alongside demand
+for 43,625 new aircraft \cite{boeing_cmo2026}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Forecast global aircraft deliveries, 2026--2045}
+    \label{tab:aircraft_deliveries}
+    \begin{tabularx}{\linewidth}{Xrr}
+        \toprule
+        \textbf{Aircraft type} &
+        \textbf{Forecast deliveries} &
+        \textbf{Share of deliveries} \\
+        \midrule
+        Narrowbody (single-aisle)
+            & 33,545 & 76.9\% \\
+        Widebody
+            & 7,715 & 17.7\% \\
+        Regional jets
+            & 1,435 & 3.3\% \\
+        Freighters
+            & 930 & 2.1\% \\
+        \midrule
+        \textbf{Total}
+            & \textbf{43,625} & \textbf{100.0\%} \\
+        \bottomrule
+    \end{tabularx}
+
+    \smallskip
+    {\footnotesize
+    Source: Boeing Commercial Market Outlook 2026--2045
+    \cite{boeing_cmo2026}.
+    Delivery shares are calculated using reported
+    forecast delivery volumes.\par}
+\end{table}
+
+The share of forecast deliveries attributable to each
+aircraft category is calculated as:
+
+\[
+    \text{Delivery share}
+        = \frac{\text{Category deliveries}}
+                {\text{Total aircraft deliveries}}.
+\]
+
+Forecast passenger traffic growth supports long-term
+demand for aircraft engines and aftermarket services.
+The predominance of narrowbody aircraft deliveries
+is particularly relevant to Safran's exposure through
+CFM International, while Rolls-Royce has greater
+exposure to the widebody market.
+
+However, aircraft delivery volumes do not directly
+translate into engine revenue or profitability, given
+differences in engine pricing, market share and
+aftermarket economics.
+
+
+\subsection{Barriers to Entry and Supply Constraints}
+
+The aircraft engine manufacturing industry is
+characterised by substantial barriers to entry,
+which protect established manufacturers and their
+associated aftermarket businesses.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Principal barriers to entry in aircraft
+             engine manufacturing}
+    \label{tab:barriers_to_entry}
+    \begin{tabularx}{\linewidth}{p{0.25\linewidth}X}
+        \toprule
+        \textbf{Barrier to entry} &
+        \textbf{Economic implication} \\
+        \midrule
+
+        High R\&D costs &
+        Substantial upfront investment and long
+        development periods discourage new entrants. \\
+
+        \addlinespace
+
+        Engine certification &
+        Stringent safety and regulatory requirements
+        increase development costs and time to market. \\
+
+        \addlinespace
+
+        Aircraft-engine compatibility &
+        Engines are developed, integrated and certified
+        for specific aircraft platforms, limiting
+        substitution between manufacturers. \\
+
+        \bottomrule
+    \end{tabularx}
+
+    \smallskip
+    {\footnotesize
+    Source: Analyst interpretation of company
+    disclosures \cite{saf_urd2025,rr_ar2025}.\par}
+\end{table}
+
+Supply chain constraints can limit original equipment
+revenue growth by delaying new aircraft and engine
+deliveries. Safran's annual LEAP deliveries declined
+from 1,570 engines in FY2023 to 1,407 in FY2024,
+during a period of supply chain difficulties
+\cite{saf_fy2024}.
+
+Conversely, delayed fleet replacement may extend the
+operating lives of existing aircraft, sustaining
+demand for maintenance and replacement parts.
+This is particularly relevant to Safran's mature
+CFM56 aftermarket business.
+
+
+\subsection{Relative Competitive Positioning}
+
+Table~\ref{tab:aircraft_platforms} summarises the
+principal commercial aircraft platforms relevant
+to Safran and Rolls-Royce.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Principal aircraft platforms and engine
+             competitive positioning}
+    \label{tab:aircraft_platforms}
+    \begin{tabularx}{\linewidth}{XXll}
+        \toprule
+        \textbf{Aircraft platform} &
+        \textbf{Engine} &
+        \textbf{Manufacturer} &
+        \textbf{Position} \\
+        \midrule
+
+        \multicolumn{4}{l}{\textbf{Narrowbody aircraft}} \\
+        Boeing 737 NG
+            & CFM56-7B & CFM & Exclusive \\
+        Airbus A320ceo
+            & CFM56-5B & CFM & Competitive \\
+        Boeing 737 MAX
+            & LEAP-1B & CFM & Exclusive \\
+        Airbus A320neo
+            & LEAP-1A & CFM & Competitive \\
+
+        \midrule
+
+        \multicolumn{4}{l}{\textbf{Widebody aircraft}} \\
+        Airbus A350
+            & Trent XWB & RR & Exclusive \\
+        Airbus A330neo
+            & Trent 7000 & RR & Exclusive \\
+        Boeing 787
+            & Trent 1000 & RR & Competitive \\
+
+        \bottomrule
+    \end{tabularx}
+
+    \smallskip
+    {\footnotesize
+    Source: Company product portfolios and financial
+    disclosures \cite{saf_urd2025,rr_ar2025}.
+    CFM International is a 50:50 joint venture
+    between Safran and GE Aerospace.
+    Competitive denotes platforms on which alternative
+    engine manufacturers offer engine options.
+    The table is not exhaustive.\par}
+\end{table}
+
+Safran benefits from exposure to high-volume
+narrowbody aircraft programmes, particularly through
+LEAP-1B exclusivity on the Boeing 737 MAX and
+LEAP-1A participation on the Airbus A320neo.
+Its partnership with GE Aerospace through CFM
+International also allows the sharing of engine
+development costs and risks.
+
+Rolls-Royce benefits from exclusive engine positions
+on the Airbus A350 and A330neo, securing access to
+original equipment and subsequent aftermarket
+opportunities on these aircraft programmes.
+Its Power Systems division provides additional
+diversification away from civil aviation.
+
+\section{Valuation}
+
+\subsection{Valuation Methodology}
+
+The FCFF DCF adopts a year-end FY2026 valuation approximation,
+with an explicit forecast period of FY2027--2031.
+Terminal value is estimated using a perpetual growth model
+incorporating reinvestment requirements.
+
+\[
+\begin{aligned}
+    \mathrm{FCFF}_t
+        &= \mathrm{EBIT}_t(1-T)
+        + \mathrm{D\&A}_t
+        - \mathrm{CapEx}_t
+        - \Delta \mathrm{NWC}_t, \\[4pt]
+    \mathrm{FCFF}_{2032}
+        &= \mathrm{NOPAT}_{2031}(1+g)
+        \left(1-\frac{g}{\mathrm{ROIC}_{\infty}}\right), \\[4pt]
+    \mathrm{TV}_{2031}
+        &= \frac{\mathrm{FCFF}_{2032}}{\mathrm{WACC}-g}, \\[4pt]
+    \mathrm{EV}_{\mathrm{DCF}}
+        &= \sum_{t=1}^{5}
+        \frac{\mathrm{FCFF}_{2026+t}}{(1+\mathrm{WACC})^t}
+        + \frac{\mathrm{TV}_{2031}}{(1+\mathrm{WACC})^5}, \\[4pt]
+    P^*
+        &= \frac{\mathrm{EV}_{\mathrm{DCF}}
+        + \mathrm{Cash}-\mathrm{Debt}-\mathrm{NCI}}{N}, \\[4pt]
+    \text{Implied return}
+        &= \frac{P^*}{P_0}-1.
+\end{aligned}
+\]
+
+Here, \(T\) denotes the normalised tax rate, \(g\) the
+perpetual nominal growth rate, \(\mathrm{ROIC}_{\infty}\)
+the terminal incremental return on invested capital,
+NCI non-controlling interests, \(N\) shares outstanding
+and \(P_0\) the reference market price.
+Implied returns exclude dividends.
+
+The accompanying valuation workbook expresses operating
+forecasts, discounted cash flows and enterprise-to-equity
+adjustments on a per-share basis. This is mathematically
+equivalent to valuing the company as a whole and dividing
+the estimated equity value by shares outstanding.
+
+
+\subsection{Forecast and Valuation Assumptions}
+
+\subsubsection{Operating Forecasts}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Base-case operating forecast assumptions}
+    \label{tab:operating_forecasts}
+    \small
+    \begin{tabular*}{\textwidth}{
+        @{\extracolsep{\fill}}lrrrrrr@{}
+    }
+        \toprule
+        Financial year
+            & 2026E & 2027E & 2028E
+            & 2029E & 2030E & 2031E \\
+        \midrule
+        \multicolumn{7}{l}{\textbf{Safran}} \\
+        Revenue growth
+            & 16.0\% & 6.0\% & 5.0\%
+            & 5.0\% & 4.5\% & 4.0\% \\
+        EBIT margin
+            & 17.75\% & 18.0\% & 18.5\%
+            & 19.0\% & 19.5\% & 20.0\% \\
+        \addlinespace
+        \multicolumn{7}{l}{\textbf{Rolls-Royce}} \\
+        Revenue growth
+            & 18.0\% & 8.0\% & 7.0\%
+            & 6.0\% & 5.0\% & 4.0\% \\
+        EBIT margin
+            & 20.3\% & 20.3\% & 20.5\%
+            & 21.0\% & 21.5\% & 22.0\% \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{2pt}
+    {\scriptsize Analyst estimates informed by historical
+    performance and management guidance.}
+\end{table}
+
+The forecasts incorporate the structural earnings drivers
+discussed in Appendix D. Beyond FY2028, revenue growth
+gradually moderates towards the industry passenger traffic
+growth forecast of 4.0\%, while operating margins stabilise
+as the benefits of aftermarket expansion and operational
+improvements mature. These longer-term forecasts represent
+analyst assumptions rather than management guidance.
+
+SAF's forecast FY2026 and FY2028 EBIT are within
+management's respective guidance and ambitions of
+EUR 6.4--6.5 billion and EUR 7.0--7.5 billion
+\cite{saf_h12026,saf_ambitions2028}.
+
+RR's forecast FY2026 EBIT is within management's
+GBP 4.7--4.9 billion guidance \cite{rr_nov2026}.
+Forecast FY2028 EBIT assumes outperformance of its
+previously announced GBP 4.9--5.2 billion medium-term
+target.
+
+The model's FY2026E revenue anchors are EUR 87.6666
+per share for SAF and GBP 2.8718 per share for RR.
+FY2026 forecast growth and margins are shown for
+reference; explicit discounted cash flows begin in FY2027.
+
+
+\subsubsection{Other Operating and Terminal Assumptions}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Other DCF assumptions}
+    \label{tab:other_dcf_assumptions}
+    \small
+    \begin{tabular*}{\textwidth}{
+        @{\extracolsep{\fill}}lrr@{}
+    }
+        \toprule
+        Assumption & SAF & RR. \\
+        \midrule
+        Normalised tax rate
+            & 25.0\% & 25.0\% \\
+        D\&A / Revenue
+            & 4.50\% & 3.50\% \\
+        Capital investment / Revenue
+            & 5.75\% & 4.90\% \\
+        Working capital investment / Incremental revenue
+            & 0.0\% & 2.0\% \\
+        Terminal growth rate
+            & 2.50\% & 2.50\% \\
+        Terminal incremental ROIC
+            & 18.0\% & 18.0\% \\
+        \bottomrule
+    \end{tabular*}
+\end{table}
+
+\noindent\textbf{Taxation.}
+A common normalised tax rate is assumed, without explicitly
+modelling temporary tax measures or geographical differences
+in earnings composition.
+
+\noindent\textbf{Capital investment and depreciation.}
+Forecast ratios are anchored to FY2025 historical figures.
+D\&A represented 4.72\% and 3.47\% of adjusted revenue
+for SAF and RR respectively, while net capital investment
+represented 5.75\% and 4.88\%
+\cite{capiq_saf,capiq_rr}.
+
+\noindent\textbf{Working capital.}
+Incremental working capital investment is estimated as:
+
+\[
+    \Delta \mathrm{NWC}_t
+    = k_{\mathrm{WC}}
+    (\mathrm{Revenue}_t-\mathrm{Revenue}_{t-1}).
+\]
+
+SAF's zero incremental requirement reflects its historically
+negative measured trade working capital, while a modest
+positive requirement is assumed for RR.
+These coefficients are analyst assumptions rather than
+statistically estimated relationships.
+
+\noindent\textbf{Terminal assumptions.}
+The assumed perpetual growth and incremental ROIC imply
+a terminal reinvestment rate of:
+
+\[
+    \frac{g}{\mathrm{ROIC}_{\infty}}
+    = \frac{2.5\%}{18.0\%}
+    = 13.89\%.
+\]
+
+The 18\% incremental ROIC is an analyst assumption reflecting
+the potential for sustained competitive advantages, rather
+than an estimate derived directly from historical ROIC.
+
+
+\subsubsection{Weighted Average Cost of Capital}
+
+WACC is estimated using market-value equity and reported
+debt as a proxy for the market value of debt:
+
+\[
+\begin{aligned}
+    r_f &= e^{y_c}-1, \\
+    r_e &= r_f+\beta\times\mathrm{ERP}, \\
+    r_d &= r_f+s_d, \\
+    \mathrm{WACC}
+        &= \frac{E}{E+D}r_e
+        + \frac{D}{E+D}r_d(1-T),
+\end{aligned}
+\]
+
+where \(y_c\) denotes the continuously compounded government
+spot yield, ERP the equity risk premium and \(s_d\) the
+estimated default spread.
+
+\begin{table}[htbp]
+    \centering
+    \caption{WACC calculation}
+    \label{tab:wacc_calculation}
+    \small
+    \begin{tabular*}{\textwidth}{
+        @{\extracolsep{\fill}}lrr@{}
+    }
+        \toprule
+        Metric & SAF & RR. \\
+        \midrule
+        Government spot yield (10-year)
+            & 3.2560\% & 5.1329\% \\
+        Effective annual risk-free rate
+            & 3.3096\% & 5.2669\% \\
+        Levered beta
+            & 0.89 & 1.27 \\
+        Equity risk premium
+            & 4.62\% & 4.62\% \\
+        Cost of equity
+            & 7.4214\% & 11.1343\% \\
+        \addlinespace
+        S\&P credit rating used
+            & A & BBB+ \\
+        Estimated default spread
+            & 0.78\% & 1.00\% \\
+        Pre-tax cost of debt
+            & 4.0896\% & 6.2669\% \\
+        After-tax cost of debt
+            & 3.0672\% & 4.7002\% \\
+        \addlinespace
+        Equity weight
+            & 96.16\% & 96.29\% \\
+        Debt weight
+            & 3.84\% & 3.71\% \\
+        \midrule
+        \textbf{WACC}
+            & \textbf{7.2540\%}
+            & \textbf{10.8954\%} \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{2pt}
+    {\scriptsize Sources:
+    Capital IQ \cite{capiq_saf,capiq_rr},
+    ECB \cite{ecb_yield2026},
+    Bank of England \cite{boe_yield2026},
+    Damodaran \cite{damodaran_erp2026,damodaran_spreads2026}
+    and Yahoo Finance \cite{yahoo_saf_beta,yahoo_rr_beta}.
+    Calculations use unrounded inputs.}
+\end{table}
+
+
+Currency-specific ten-year government spot yields and
+five-year monthly equity beta estimates are used.
+The equity risk premium of 4.62\% is based on Damodaran's
+1 December 2026 implied estimate using trailing
+12-month cash flows with adjusted payout.
+
+Default spreads are obtained from Damodaran's January
+2026 estimates, with the BBB+ spread interpolated
+between the published A- and BBB spreads.
+
+The higher WACC for RR is primarily attributable to
+its higher currency-specific risk-free rate and
+levered equity beta.
+
+The precise ECB yield observation and historical beta
+observation dates have not been independently established.
+Credit ratings are based on the identified company
+disclosures.
+
+\subsection{Discounted Cash Flow Valuation}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Forecast free cash flows per share, FY2027--2031}
+    \label{tab:forecast_fcff}
+    \small
+    \begin{tabular*}{\textwidth}{
+        @{\extracolsep{\fill}}lrrrrr@{}
+    }
+        \toprule
+        Financial year
+            & 2027E & 2028E & 2029E & 2030E & 2031E \\
+        \midrule
+        \multicolumn{6}{l}{\textbf{Safran (EUR per share)}} \\
+        Revenue
+            & 92.9266 & 97.5729 & 102.4515 & 107.0619 & 111.3443 \\
+        EBIT
+            & 16.7268 & 18.0510 & 19.4658 & 20.8771 & 22.2689 \\
+        NOPAT
+            & 12.5451 & 13.5382 & 14.5993 & 15.6578 & 16.7017 \\
+        Add: D\&A
+            & 4.1817 & 4.3908 & 4.6103 & 4.8178 & 5.0105 \\
+        Less: Capital investment
+            & 5.3433 & 5.6104 & 5.8910 & 6.1561 & 6.4023 \\
+        Less: Change in NWC
+            & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0.0000 \\
+        \textbf{FCFF}
+            & 11.3835 & 12.3186 & 13.3187 & 14.3195 & 15.3098 \\
+        Discount factor
+            & 0.9324 & 0.8693 & 0.8105 & 0.7557 & 0.7046 \\
+        \textbf{PV of FCFF}
+            & 10.6136 & 10.7086 & 10.7950 & 10.8212 & 10.7871 \\
+        \addlinespace
+        \midrule
+        \multicolumn{6}{l}{\textbf{Rolls-Royce (GBP per share)}} \\
+        Revenue
+            & 3.1016 & 3.3187 & 3.5178 & 3.6937 & 3.8415 \\
+        EBIT
+            & 0.6296 & 0.6803 & 0.7387 & 0.7941 & 0.8451 \\
+        NOPAT
+            & 0.4722 & 0.5102 & 0.5541 & 0.5956 & 0.6338 \\
+        Add: D\&A
+            & 0.1086 & 0.1162 & 0.1231 & 0.1293 & 0.1345 \\
+        Less: Capital investment
+            & 0.1520 & 0.1626 & 0.1724 & 0.1810 & 0.1882 \\
+        Less: Change in NWC
+            & 0.0046 & 0.0043 & 0.0040 & 0.0035 & 0.0030 \\
+        \textbf{FCFF}
+            & 0.4242 & 0.4594 & 0.5008 & 0.5404 & 0.5771 \\
+        Discount factor
+            & 0.9018 & 0.8132 & 0.7333 & 0.6612 & 0.5963 \\
+        \textbf{PV of FCFF}
+            & 0.3825 & 0.3736 & 0.3672 & 0.3573 & 0.3441 \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{2pt}
+    {\scriptsize Analyst forecasts from the accompanying
+    valuation workbook. Monetary values are per share;
+    discount factors are dimensionless. Calculations use
+    unrounded values.}
+\end{table}
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Base-case DCF valuation per share}
+    \label{tab:dcf_valuation}
+    \small
+    \begin{tabular*}{\textwidth}{
+        @{\extracolsep{\fill}}lrr@{}
+    }
+        \toprule
+        Metric & SAF (EUR) & RR. (GBP) \\
+        \midrule
+        Terminal NOPAT (FY2032)
+            & 17.1192 & 0.6497 \\
+        Less: Terminal reinvestment
+            & 2.3777 & 0.0902 \\
+        Terminal FCFF
+            & 14.7415 & 0.5595 \\
+        Terminal value (FY2031)
+            & 310.0849 & 6.6638 \\
+        \addlinespace
+        PV of explicit forecast FCFF
+            & 53.7254 & 1.8248 \\
+        PV of terminal value
+            & 218.4805 & 3.9733 \\
+        \textbf{DCF enterprise value}
+            & \textbf{272.2058} & \textbf{5.7981} \\
+        Add: Net equity bridge
+            & 2.2651 & 0.2526 \\
+        \midrule
+        \textbf{Intrinsic share price}
+            & \textbf{274.47} & \textbf{6.05} \\
+        \textbf{Implied return}
+            & \textbf{-10.94\%} & \textbf{-56.03\%} \\
+        PV of terminal value / DCF EV
+            & 80.26\% & 68.53\% \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{2pt}
+    {\scriptsize Monetary values are expressed in the
+    respective trading currencies per share. The net
+    equity bridge is defined in Appendix C.
+    Calculations use unrounded values.}
+\end{table}
+
+\FloatBarrier
+
+\noindent\textbf{Valuation limitations.}
+The simplified equity bridge treats lease liabilities as
+included in debt and contract liabilities as operating
+liabilities. Joint venture and associate investments are
+not separately added, given the inclusion of certain
+equity-accounted earnings in forecast EBIT.
+
+Pension deficits, restricted cash and other non-operating
+items have not been fully reconciled. The treatment of
+lease-related cash flows is also approximate.
+The valuation uses June 2026 balance sheet inputs without
+explicitly modelling subsequent balance sheet movements.
+
+\FloatBarrier
+
+\subsection{Scenario and Sensitivity Analysis}
+
+\subsubsection{Operating Scenarios}
+
+Bear and bull cases simultaneously adjust annual revenue
+growth and EBIT margins by \(\pm 2\) percentage points
+throughout FY2027--2031.
+
+FY2026E operating performance, WACC, terminal growth,
+incremental ROIC and other operating assumptions are
+held constant. Terminal FCFF is recalculated using the
+respective FY2031 operating outcomes.
+
+The scenarios are deterministic stress tests rather than
+probabilistic forecasts.
+
+
+\subsubsection{WACC and Terminal Growth Sensitivity}
+
+WACC and terminal growth are varied independently by
+up to one percentage point from their base-case values,
+in increments of 0.5 percentage points.
+
+Explicit operating forecasts and terminal incremental
+ROIC are held constant, with terminal reinvestment
+recalculated for each growth assumption.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Safran intrinsic share price sensitivity (EUR)}
+    \label{tab:saf_sensitivity}
+    \small
+    \begin{tabular*}{\textwidth}{
+        @{\extracolsep{\fill}}lrrrrr@{}
+    }
+        \toprule
+        & \multicolumn{5}{c}{Terminal growth rate} \\
+        \cmidrule(lr){2-6}
+        WACC & 1.5\% & 2.0\% & 2.5\% & 3.0\% & 3.5\% \\
+        \midrule
+        6.25\%
+            & 298.88 & 320.36 & 347.48 & 382.82 & 430.87 \\
+        6.75\%
+            & 270.07 & 286.49 & 306.68 & 332.17 & 365.39 \\
+        7.25\%
+            & 246.27 & 259.06
+            & \cellcolor{navy}\textcolor{white}{\textbf{274.47}}
+            & 293.43 & 317.34 \\
+        7.75\%
+            & 226.29 & 236.41 & 248.39 & 262.83 & 280.58 \\
+        8.25\%
+            & 209.27 & 217.38 & 226.84 & 238.04 & 251.54 \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{2pt}
+    {\scriptsize Reference market price: EUR 308.20.
+    Highlighted cell denotes the base case.
+    WACC values are rounded for presentation.}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Rolls-Royce intrinsic share price sensitivity (GBP)}
+    \label{tab:rr_sensitivity}
+    \small
+    \begin{tabular*}{\textwidth}{
+        @{\extracolsep{\fill}}lrrrrr@{}
+    }
+        \toprule
+        & \multicolumn{5}{c}{Terminal growth rate} \\
+        \cmidrule(lr){2-6}
+        WACC & 1.5\% & 2.0\% & 2.5\% & 3.0\% & 3.5\% \\
+        \midrule
+        9.90\%
+            & 6.51 & 6.67 & 6.85 & 7.05 & 7.28 \\
+        10.40\%
+            & 6.15 & 6.28 & 6.42 & 6.59 & 6.78 \\
+        10.90\%
+            & 5.82 & 5.93
+            & \cellcolor{navy}\textcolor{white}{\textbf{6.05}}
+            & 6.19 & 6.34 \\
+        11.40\%
+            & 5.53 & 5.62 & 5.72 & 5.83 & 5.96 \\
+        11.90\%
+            & 5.26 & 5.34 & 5.42 & 5.52 & 5.62 \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{2pt}
+    {\scriptsize Reference market price: GBP 13.76.
+    Highlighted cell denotes the base case.
+    WACC values are rounded for presentation.}
+\end{table}
+
+SAF exhibits upside under several combinations of WACC
+and terminal growth, whereas none of the tested
+combinations implies upside for RR.
+
+
+\subsection{Relative Valuation}
+
+Forward EV/EBIT multiples are calculated using market
+enterprise value per share from Appendix C and
+FY2027E EBIT per share from Appendix F:
+
+\[
+\begin{aligned}
+    (\mathrm{EV/EBIT})_{\mathrm{SAF}}
+        &\approx \frac{305.9349}{16.7268}
+        = 18.29\mathrm{x}, \\[4pt]
+    (\mathrm{EV/EBIT})_{\mathrm{RR}}
+        &\approx \frac{13.5074}{0.6296}
+        = 21.45\mathrm{x}.
+\end{aligned}
+\]
+
+Calculations use unrounded values. Expressing the
+numerator and denominator per share does not change
+the EV/EBIT multiple.
+
+RR's forward EV/EBIT premium relative to SAF is therefore:
+
+\[
+    \text{RR valuation premium}
+    =
+    \frac{(\mathrm{EV/EBIT})_{\mathrm{RR}}}
+    {(\mathrm{EV/EBIT})_{\mathrm{SAF}}}-1
+    = 17.3\%.
+\]
+
+EV/EBIT provides a comparison of operating profitability
+relative to enterprise value while accounting for
+depreciation and amortisation. However, differences in
+business mix, growth expectations, capital intensity
+and operating risk limit direct comparability.
+\FloatBarrier
+\relax
+
+
+\section{Financial Analysis}
+
+\subsection{Historical Revenue Growth and Operating Profitability}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Historical adjusted financial performance, FY2021--2025}
+    \label{tab:historical_financials}
+    \small
+    \begin{tabular*}{\textwidth}{
+        @{\extracolsep{\fill}}lrrrrr@{}
+    }
+        \toprule
+        Financial year
+            & 2021 & 2022 & 2023 & 2024 & 2025 \\
+        \midrule
+        \multicolumn{6}{l}{\textbf{Safran (adjusted recurring basis)}} \\
+        Revenue growth
+            & N/A & 24.8\% & 21.9\% & 17.8\% & 14.7\% \\
+        EBIT growth
+            & N/A & 33.4\% & 31.5\% & 30.1\% & 26.2\% \\
+        Operating margin
+            & 11.8\% & 12.7\% & 13.6\% & 15.1\% & 16.6\% \\
+        \addlinespace
+        \multicolumn{6}{l}{\textbf{Rolls-Royce (underlying basis)}} \\
+        Revenue growth
+            & N/A & 15.9\% & 21.4\% & 15.8\% & 12.4\% \\
+        EBIT growth
+            & N/A & 57.5\% & 143.9\% & 55.0\% & 40.5\% \\
+        Operating margin
+            & 3.8\% & 5.1\% & 10.3\% & 13.8\% & 17.3\% \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{2pt}
+    {\scriptsize Sources: Analyst calculations using
+    company financial disclosures and Capital IQ
+    historical financial data
+    \cite{saf_fy2022,saf_fy2024,saf_fy2025,
+    rr_ar2025,capiq_saf,capiq_rr}.
+    N/A indicates that prior-year data are outside the
+    analysis period.}
+\end{table}
+
+Operating margins, compound annual growth rates and
+incremental operating margins are calculated as:
+
+\[
+\begin{aligned}
+    \text{Operating margin}_t
+        &= \frac{\mathrm{EBIT}_t}{\mathrm{Revenue}_t}, \\[4pt]
+    \mathrm{CAGR}_{2021-25}
+        &= \left(\frac{X_{2025}}{X_{2021}}\right)^{1/4}-1, \\[4pt]
+    \text{Incremental margin}_{2025}
+        &= \frac{\mathrm{EBIT}_{2025}-\mathrm{EBIT}_{2024}}
+        {\mathrm{Revenue}_{2025}-\mathrm{Revenue}_{2024}}.
+\end{aligned}
+\]
+where \(X_t\) denotes adjusted revenue or adjusted EBIT
+in financial year \(t\).
+
+SAF's recurring operating income and RR's underlying
+operating profit are used consistently as adjusted EBIT
+measures, alongside their respective adjusted revenue
+figures. Their adjustment methodologies are not necessarily
+identical.
+
+RR's substantially higher EBIT CAGR partly reflects its
+depressed FY2021 profitability. Its subsequent margin
+expansion reflects improved servicing contract terms,
+aftermarket profitability and operational efficiencies,
+alongside growth in Power Systems
+\cite{rr_ar2025}.
+
+The higher FY2025 incremental margin indicates continued
+profitability improvements. However, incremental margins
+capture changes in pricing, product mix and cost efficiency,
+rather than operating leverage alone.
+
+\FloatBarrier
+
+
+\subsection{Cash Flow Conversion and Capital Investment}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Cash conversion and capital investment, FY2025}
+    \label{tab:cash_conversion}
+    \small
+    \begin{tabular*}{\textwidth}{
+        @{\extracolsep{\fill}}lrr@{}
+    }
+        \toprule
+        Metric & SAF & RR. \\
+        \midrule
+        \textbf{Company-reported FCF / EBIT}
+            & \textbf{75.4\%} & \textbf{94.5\%} \\
+        \textbf{Net capex / Revenue}
+            & \textbf{5.75\%} & \textbf{4.88\%} \\
+        D\&A / Revenue
+            & 4.72\% & 3.47\% \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{2pt}
+    {\scriptsize Sources: Analyst calculations using
+    company-reported FY2025 FCF
+    \cite{saf_fy2025,rr_ar2025} and Capital IQ
+    standardised cash flow data
+    \cite{capiq_saf,capiq_rr}.
+    D\&A and net capital investment ratios are derived from
+    the standardised cash flow statements.}
+\end{table}
+
+The corresponding financial ratios are calculated as:
+
+\[
+\begin{aligned}
+    \text{Cash conversion}
+        &= \frac{\text{Company-reported FCF}}
+        {\text{Adjusted EBIT}}, \\[4pt]
+    \text{Net capex / Revenue}
+        &= \frac{\text{Net capital investment}}
+        {\text{Adjusted revenue}}, \\[4pt]
+    \text{D\&A / Revenue}
+        &= \frac{\text{Depreciation and amortisation}}
+        {\text{Adjusted revenue}}.
+\end{aligned}
+\]
+
+Net capital investment is estimated using tangible
+capital expenditure and net intangible asset purchases,
+less proceeds from disposals of property, plant and
+equipment. This measure is derived from standardised
+Capital IQ cash flow data and may differ from
+company-defined capital expenditure.
+
+RR achieved stronger cash conversion in FY2025 alongside
+lower measured capital investment intensity. However,
+differences in company-defined FCF, capitalisation policies
+and the timing of customer payments limit direct
+comparability.
+
+Historical company-reported FCF is distinct from the
+forecast FCFF used in Appendix F. The historical D\&A
+and net capital investment ratios provide the basis
+for the corresponding DCF assumptions.
+
+\FloatBarrier
+
+
+\subsection{Working Capital and Financial Position}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Working capital and net cash position, FY2025}
+    \label{tab:working_capital}
+    \small
+    \begin{tabular*}{\textwidth}{
+        @{\extracolsep{\fill}}lrr@{}
+    }
+        \toprule
+        Metric & SAF & RR. \\
+        \midrule
+        \textbf{Adjusted trade WC proxy / Revenue}
+            & \textbf{-11.2\%} & \textbf{0.7\%} \\
+        \textbf{Net cash / Revenue}
+            & \textbf{5.5\%} & \textbf{9.4\%} \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{2pt}
+    {\scriptsize Sources: Analyst calculations using
+    Capital IQ standardised financial data
+    \cite{capiq_saf,capiq_rr} and company-reported
+    FY2025 net cash \cite{saf_fy2025,rr_ar2025}.}
+\end{table}
+
+\noindent\textbf{Adjusted trade working capital.}
+The working capital measure used in the investment memo
+is calculated as:
+
+\[
+\begin{aligned}
+    \mathrm{WC}_{\mathrm{adj}}
+        ={}& \mathrm{Inventory}
+        + \mathrm{Trade\ receivables} \\
+        &- \mathrm{Trade\ payables}
+        - \mathrm{Current\ unearned\ revenue}.
+\end{aligned}
+\]
+
+The corresponding working capital ratio is:
+
+\[
+    \text{Adjusted trade WC / Revenue}
+    =
+    \frac{\mathrm{WC}_{\mathrm{adj}}}
+    {\mathrm{Standardised\ revenue}}.
+\]
+
+Standardised revenue is used for consistency with the
+Capital IQ balance sheet classifications employed in
+this calculation.
+
+SAF's negative adjusted trade working capital reflects
+substantial customer advances and deferred revenue,
+which help finance its operating assets. However,
+this measure is a simplified proxy that excludes other
+operating assets and liabilities.
+
+Negative working capital does not necessarily imply
+sustained incremental cash inflows, since contract
+liabilities represent obligations to deliver future
+goods and services. The DCF therefore adopts normalised
+incremental working capital assumptions rather than
+extrapolating indefinite working capital cash releases.
+
+\medskip
+
+\noindent\textbf{Net cash position.}
+The relative net cash positions are calculated as:
+
+\[
+    \text{Net cash / Revenue}
+    =
+    \frac{\text{Company-reported net cash}}
+    {\text{Adjusted revenue}}.
+\]
+
+Both companies reported net cash positions at FY2025
+year-end, with RR exhibiting a higher net cash position
+relative to revenue.
+
+These figures differ in reporting date and potentially
+in definition from the standardised June 2026 cash and
+debt inputs underlying the derived per-share equity
+bridge in Appendices C and F.
+
+\FloatBarrier
+
+
+\section{Investment Risks}
+
+\noindent\textbf{CFM56-to-LEAP Transition.}
+As discussed in Appendix D, the transition towards LEAP
+engines changes SAF's exposure to aftermarket maintenance
+costs. Under long-term servicing arrangements, unexpected
+engine wear, shorter time on wing and higher overhaul costs
+could reduce contract profitability.
+
+Although the expanding LEAP installed base supports
+long-term aftermarket revenue growth, higher maintenance
+costs could prevent this growth from translating into
+the forecast operating margin expansion
+\cite{saf_urd2025,saf_cmd2024}.
+
+Relevant indicators include LEAP time on wing, shop visit
+frequency and Propulsion operating margins.
+
+\medskip
+
+\noindent\textbf{Supply Constraints.}
+SAF's LEAP deliveries declined by 10.4\% in FY2024
+during a period of supply chain difficulties
+\cite{saf_fy2024}. Persistent component shortages and
+supplier capacity constraints could delay original
+equipment revenue recognition, increase production
+costs and require additional inventory investment.
+
+Although delayed aircraft replacement may support
+CFM56 aftermarket demand, the net effect on earnings
+and cash flow remains uncertain.
+
+Relevant indicators include engine deliveries,
+inventory growth and management's delivery guidance.
+
+\medskip
+
+\noindent\textbf{Rolls-Royce Outperformance.}
+Further improvements in engine durability, servicing
+contract profitability and Power Systems demand could
+result in RR exceeding the operating forecasts in
+Appendix F.
+
+In particular, continued growth in data centre power
+generation demand could support further earnings
+diversification and operating margin expansion
+\cite{rr_ar2025,rr_nov2026}.
+
+Such outperformance could justify a higher relative
+valuation multiple and weaken the investment case
+for preferring SAF.
+
+Relevant indicators include Civil Aerospace and Power
+Systems operating margins, large-engine flying hours
+and Power Systems order intake.
+
+\medskip
+
+\noindent\textbf{Valuation Sensitivity.}
+As shown in Appendix F, terminal value accounts for
+80.3\% and 68.5\% of the estimated enterprise values
+of SAF and RR respectively.
+
+Holding terminal growth constant at 2.5\%, a one
+percentage point increase in WACC reduces SAF's
+estimated intrinsic share price from EUR 274.47
+to EUR 226.84, representing a 17.4\% reduction
+in estimated fair value.
+
+Furthermore, SAF's bull-case valuation implies
+only 7.0\% upside relative to its reference market
+price. The relative preference for SAF therefore
+does not necessarily constitute an attractive
+absolute buying opportunity at the prevailing
+market price.
+
+\section{Disclaimer}
+
+This report was prepared for educational and research
+purposes and does not constitute investment advice.
+
+The analysis reflects information and market prices
+available as of the stated valuation date. All forecasts,
+valuation estimates and investment conclusions are
+subject to the assumptions and limitations discussed
+throughout the report.
+
+The views expressed are those of the author and do not
+represent those of any institution or organisation.
